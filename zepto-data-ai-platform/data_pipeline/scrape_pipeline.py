@@ -74,7 +74,7 @@ def scrape_books():
 
         response = requests.get(page_url, timeout=20)
         response.raise_for_status()
-
+        response.encoding = "utf-8"
         soup = BeautifulSoup(response.text, "html.parser")
 
         products = soup.select("article.product_pod")
@@ -139,6 +139,7 @@ def scrape_books():
                 )
 
                 detail_response.raise_for_status()
+                detail_response.encoding = "utf-8"
 
                 detail_soup = BeautifulSoup(
                     detail_response.text,
@@ -151,7 +152,7 @@ def scrape_books():
 
                 if breadcrumbs:
 
-                    category = breadcrumbs[-1].get_text(
+                    category = breadcrumbs[-2].get_text(
                         strip=True
                     )
 
@@ -181,7 +182,7 @@ def clean_data(df):
     )
 
     df["price_gbp"] = pd.to_numeric(
-        df["price_gbp"],
+        df["price_text"].str.replace(r"[^0-9.]", "", regex=True),
         errors="coerce"
     )
 
@@ -238,6 +239,9 @@ def clean_data(df):
     ]
 
     df = df.reset_index(drop=True)
+    assert len(df) >= 60, f"only {len(df)} books"
+    assert df["category"].nunique() >= 3, "fewer than 3 categories"
+    assert (df["price_gbp"] > 0).all(), "zero prices found"
 
     return df
 
