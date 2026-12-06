@@ -1,0 +1,5 @@
+CORRELATION INTERPRETATION
+pclass and fare are negatively correlated (r = -0.548): higher-class passengers
+(a lower pclass number, such as 1st class) paid higher fares.
+sibsp and parch are positively correlated (r = 0.415): passengers travelling with
+siblings/spouses also tended to travel with parents/children, i.e. family groups.

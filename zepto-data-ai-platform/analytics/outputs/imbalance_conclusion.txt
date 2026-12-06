@@ -1,0 +1,9 @@
+IMBALANCE HANDLING CONCLUSION
+Baseline: precision 0.793, recall 0.667, F1 0.724.
+Class-weight balancing: precision 0.730, recall 0.783, F1 0.755.
+SMOTE: precision 0.730, recall 0.783, F1 0.755.
+
+Both balancing strategies raised recall and F1 over the baseline at the cost of some precision
+(the minority 'survived' class is found more often but with more false alarms).
+Highest F1: Class Weight Balanced. Class weights and SMOTE gave identical metrics on this test split, so the
+simpler class-weight option is preferred: it needs no synthetic samples and no extra library.
