@@ -39,7 +39,8 @@ from sklearn.metrics import (
     confusion_matrix,
     mean_absolute_error,
     mean_squared_error,
-    r2_score
+    r2_score,
+    RocCurveDisplay
 )
 
 from imblearn.over_sampling import SMOTE
@@ -404,6 +405,17 @@ classification_df.to_csv(
     OUTPUT_DIR / "classification_metrics.csv",
     index=False
 )
+from sklearn.metrics import RocCurveDisplay
+
+fig, ax = plt.subplots(figsize=(7, 6))
+for name, fitted in trained_pipelines.items():
+    RocCurveDisplay.from_estimator(fitted, X_test, y_test, name=name, ax=ax)
+ax.plot([0, 1], [0, 1], "k--", label="Chance")
+ax.set_title("ROC Curves - Classification Models")
+ax.legend(loc="lower right")
+plt.tight_layout()
+plt.savefig(PLOTS_DIR / "roc_curves.png", dpi=150)
+plt.close()
 
 
 # ============================================================
