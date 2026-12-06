@@ -1,0 +1,5 @@
+Task,Model,Accuracy,Precision,Recall,F1,ROC-AUC,MAE,RMSE,R2,Adjusted R2
+Classification (survived),Logistic Regression,0.8045,0.7931,0.6667,0.7244,0.8439,,,,
+Classification (survived),Decision Tree,0.7654,0.7547,0.5797,0.6557,0.7971,,,,
+Classification (survived),Random Forest,0.8101,0.7966,0.6812,0.7344,0.8373,,,,
+Regression (fare),Linear Regression,,,,,,18.8702,30.9202,0.3822,0.3375
