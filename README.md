@@ -488,7 +488,9 @@ The response is validated using Pydantic.
 
 8. Docker   
 A Dockerfile is included at:
-support_assistant/Dockerfile   
+support_assistant/Dockerfile
+docker build -f support_assistant/Dockerfile -t zepto-support .
+docker run -p 8000:8000 zepto-support 
 
 It provides a containerized deployment option for the FastAPI application.   
 
