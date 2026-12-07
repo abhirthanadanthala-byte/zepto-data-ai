@@ -56,7 +56,7 @@ zepto-data-ai-platform/
 ## Results
 
 Data pipeline: scraped 100 books across 29 categories into normalized SQLite tables (categories, books); six SQL queries plus a Pandas merge reproducing the JOIN
-Classification (Titanic, Random Forest): test accuracy 81.0%, F1 0.734, ROC-AUC 0.837; best GridSearchCV cross-validation F1 0.737
+Baseline Random Forest: test accuracy 81.0%, F1 0.734, ROC-AUC 0.837. GridSearchCV-tuned model: best cross-validation F1 0.737, test accuracy 79.9%.
 Class imbalance (Logistic Regression): class weights and SMOTE raised recall from 0.67 to 0.78 and F1 from 0.72 to 0.76
 Regression (fare): MAE 18.9, RMSE 30.9, R² 0.38, with residual analysis
 Support assistant: RAG over 8 policy documents (ChromaDB + LangGraph), served by FastAPI POST /ask
