@@ -55,21 +55,18 @@ zepto-data-ai-platform/
 
 ## Results
 
-| Module | Result |
-|---|---|
-| Data pipeline | Scraped 100 books across 29 categories into normalized SQLite tables (`categories`, `books`); six SQL queries plus a Pandas merge reproducing the JOIN |
-| Classification (Titanic, Random Forest) | Test accuracy 81.0%, F1 0.734, ROC-AUC 0.837; best GridSearchCV cross-validation F1 0.737 |
-| Class imbalance (Logistic Regression) | Class weights and SMOTE raised recall from 0.67 to 0.78 and F1 from 0.72 to 0.76 |
-| Regression (fare) | MAE 18.9, RMSE 30.9, R² 0.38, with residual analysis |
-| Support assistant | RAG over 8 policy documents (ChromaDB + LangGraph), served by FastAPI `POST /ask` |
+Data pipeline: scraped 100 books across 29 categories into normalized SQLite tables (categories, books); six SQL queries plus a Pandas merge reproducing the JOIN
+Classification (Titanic, Random Forest): test accuracy 81.0%, F1 0.734, ROC-AUC 0.837; best GridSearchCV cross-validation F1 0.737
+Class imbalance (Logistic Regression): class weights and SMOTE raised recall from 0.67 to 0.78 and F1 from 0.72 to 0.76
+Regression (fare): MAE 18.9, RMSE 30.9, R² 0.38, with residual analysis
+Support assistant: RAG over 8 policy documents (ChromaDB + LangGraph), served by FastAPI POST /ask
 
-Key files:
-- `analytics/plots/roc_curves.png` (ROC curves for all three models)
-- `analytics/outputs/model_comparison_table.csv` (classification and regression metrics)
-- `analytics/outputs/imbalance_conclusion.txt` (which imbalance strategy worked best)
-- `analytics/outputs/correlation_interpretation.txt` (what the strongest correlations mean)
+Key files
 
----
+analytics/plots/roc_curves.png: ROC curves for all three models
+analytics/outputs/model_comparison_table.csv: classification and regression metrics
+analytics/outputs/imbalance_conclusion.txt: which imbalance strategy worked best
+analytics/outputs/correlation_interpretation.txt: what the strongest correlations mean
 
 1. Setup   
 Python   
